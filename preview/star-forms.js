@@ -102,7 +102,7 @@
     stage.append(visual);
     // Keep the generic dot until both sheets have loaded successfully.
     let loaded=0;
-    for(const href of ['/preview/living-universe.css?v=4','/preview/star-forms.css']){
+    for(const href of ['/preview/living-universe.css?v=5','/preview/star-forms.css']){
       const link=document.createElement('link');link.rel='stylesheet';link.href=href;
       link.addEventListener('load',()=>{if(++loaded===2)container.classList.add('has-preserved-form');},{once:true});
       shadow.append(link);
