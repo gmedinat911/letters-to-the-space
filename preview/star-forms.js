@@ -72,6 +72,13 @@
       "birth-cloud",
       "light"
     ]
+  },
+  "vanishing": {
+    "classes": "celestial cosmic-void",
+    "parts": [
+      "void-field",
+      "light"
+    ]
   }
 };
   function mount(container,key,source){
@@ -95,7 +102,7 @@
     stage.append(visual);
     // Keep the generic dot until both sheets have loaded successfully.
     let loaded=0;
-    for(const href of ['/preview/living-universe.css','/preview/star-forms.css']){
+    for(const href of ['/preview/living-universe.css?v=4','/preview/star-forms.css']){
       const link=document.createElement('link');link.rel='stylesheet';link.href=href;
       link.addEventListener('load',()=>{if(++loaded===2)container.classList.add('has-preserved-form');},{once:true});
       shadow.append(link);
