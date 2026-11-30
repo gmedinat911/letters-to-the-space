@@ -98,6 +98,15 @@
     ],
     "light": "#fff0c8"
   },
+  "vanishing": {
+    "farAwayAfter": null,
+    "destination": "far-far-away",
+    "position": [
+      23,
+      81
+    ],
+    "light": "#a9b8d0"
+  },
   "75-minutes": {
     "farAwayAfter": "2026-09-06T23:59:59-04:00",
     "destination": "far-far-away"

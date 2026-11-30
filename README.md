@@ -10,7 +10,7 @@ Static HTML/CSS source for **letterstothespace.com**.
 - `letters/*/index.html` — individual letter pages (unchanged)
 - `sitemap.xml` and `robots.txt` — machine-readable discovery
 
-## Published standalone letters (19)
+## Published standalone letters (20)
 - [Always Here](letters/always-here/index.html)
 - [Born Again](letters/born-again/index.html)
 - [For All the People I Couldn't Keep](letters/for-all-the-people-i-couldnt-keep/index.html)
@@ -28,6 +28,7 @@ Static HTML/CSS source for **letterstothespace.com**.
 - [This Is Where I Leave the Light](letters/this-is-where-i-leave-the-light/index.html)
 - [Three Dots](letters/three-dots/index.html)
 - [Too Much](letters/too-much/index.html)
+- [Vanishing](letters/vanishing/index.html)
 - [When the Future Went Quiet](letters/when-the-future-went-quiet/index.html)
 - [When I'm Ready](letters/when-im-ready/index.html)
 
