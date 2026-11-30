@@ -1,0 +1,19 @@
+/* Shared reading environment for the archival letters. */
+html:has(body.old-light-letter){background:#090d17}
+body.old-light-letter{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#202b4266,transparent 36%),radial-gradient(ellipse at 12% 75%,#24264055,transparent 36%),linear-gradient(180deg,#121925,#0d121e 52%,#090d17);color:#e9e5df}
+.old-light-letter .wrap{width:min(840px,92vw)}
+.old-light-letter article{background:linear-gradient(145deg,#1e2634ee,#141a26f5);border-color:#8294ba35;box-shadow:0 24px 72px #0006}
+.old-light-letter .meta{color:#a5b3ce;margin:0}
+.archive-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.archive-language{display:inline-flex;gap:3px;border:1px solid #879abd55;border-radius:999px;padding:3px}
+.archive-language[hidden], [data-archive-lang][hidden]{display:none!important}
+.archive-language button{border:0;border-radius:999px;background:transparent;color:#b9c1d2;font:500 11px/1.2 'Inter',system-ui,sans-serif;letter-spacing:.06em;min-width:38px;min-height:36px;cursor:pointer}
+.archive-language button[aria-pressed=true]{background:#9aabc226;color:#f2eee5}
+.archive-language button:focus-visible{outline:2px solid #c3d2ec;outline-offset:2px}
+.old-light-letter h2{margin-bottom:8px;color:#f3eee5}
+.archive-date{font-style:italic;color:#b3bbcf;margin:0 0 30px}
+.old-light-letter article p{color:#e0dcd7}
+.archive-note{font:400 12px/1.6 'Inter',system-ui,sans-serif;color:#a2aec5;border-top:1px solid #8294ba25;padding-top:18px;margin-top:38px}
+.old-light-letter .back,.old-light-letter footer{color:#b0bad0}
+.old-light-letter section[data-archive-lang]:not([hidden])+section[data-archive-lang]:not([hidden]){border-top:1px solid #8294ba40;padding-top:35px;margin-top:35px}
+@media(max-width:600px){.old-light-letter article{padding:24px 22px}.archive-toolbar{margin-bottom:20px}}
