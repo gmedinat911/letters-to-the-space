@@ -12,7 +12,7 @@
     document.documentElement.lang=lang;
     group.setAttribute('aria-label',lang==='es'?'Idioma de la carta':'Letter language');
     const back=document.querySelector('.back');
-    if(back)back.textContent=lang==='es'?'← Volver al espacio':'← Back to the space';
+    if(back)back.textContent=lang==='es'?'← Volver a Before the Space':'← Back to Before the Space';
     const title=panels.find(p=>p.dataset.archiveLang===lang)?.querySelector('h2')?.textContent;
     if(title)document.title=title+' — Letters to the Space';
   }
