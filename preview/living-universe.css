@@ -144,3 +144,14 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-s
 
 /* Once the full artwork is ready, avoid painting the fallback underneath it. */
 body.has-painted-cosmos .artwork-sky{background-image:url('/preview/cosmic-hero.webp')}
+
+/* Vanishing — a faint remnant, drawn with the same core and soft glow as the other stars. */
+.vanishing-region{height:58vh;min-height:380px}
+.vanishing-region:before{background:none}
+.cosmic-void{left:calc(50% - 75px);top:30%;width:150px;height:150px}
+.cosmic-void .light{width:5px;height:5px;background:#b5c3da;box-shadow:0 0 10px 3px #9eafce70,0 0 27px 10px #7386ae36,0 0 52px 20px #635c8521;opacity:.76}
+.cosmic-void .void-field{position:absolute;left:50%;top:50%;width:74px;height:42px;transform:translate(-50%,-50%) rotate(-32deg);pointer-events:none;background:radial-gradient(ellipse at 29% 45%,#8999b82c,transparent 48%),radial-gradient(ellipse at 73% 62%,#8c86ad1e,transparent 42%)}
+.cosmic-void .void-field:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 23% 40%,#bbc9df60 0 1px,transparent 2px),radial-gradient(circle at 78% 65%,#aab7d13b 0 1px,transparent 2px)}
+.cosmic-void:after{display:none}
+.cosmic-void:is(:hover,:focus-visible,.is-discovered) .light{opacity:1;filter:brightness(1.35)}
+@media(max-width:700px){.vanishing-region{height:52vh;min-height:320px}.cosmic-void{top:25%;transform:scale(.78)}}

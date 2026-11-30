@@ -101,6 +101,15 @@
     ],
     "light": "#fff0c8"
   },
+  "vanishing": {
+    "farAwayAfter": null,
+    "destination": "far-far-away",
+    "position": [
+      23,
+      81
+    ],
+    "light": "#a9b8d0"
+  },
   "75-minutes": {
     "farAwayAfter": "2026-09-06T23:59:59-04:00",
     "destination": "far-far-away"
@@ -117,7 +126,7 @@
     'someone-who-remembers':'Someone Who Remembers','stilllight':'Stilllight',
     'ordinary':'Ordinary','too-much':'Too Much','going-rogue':'Going Rogue',
     'for-the-people-who-stayed':'For the People Who Stayed','born-again':'Born Again',
-    '75-minutes':'75 Minutes','afterlight':'Afterlight'
+    'vanishing':'Vanishing','75-minutes':'75 Minutes','afterlight':'Afterlight'
   };
   const copy = value => JSON.parse(JSON.stringify(value));
   const validDate = value => value === null || (typeof value === 'string' &&
