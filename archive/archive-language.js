@@ -4,6 +4,7 @@
   const key='ltts.archive.language.v1';
   const group=document.querySelector('.archive-language');
   if(!group)return;
+  const constellation=document.body.classList.contains('before-page');
   const panels=[...document.querySelectorAll('[data-archive-lang]')];
   const buttons=[...group.querySelectorAll('button[data-lang]')];
   const textNodes=[...document.querySelectorAll('[data-archive-text-es][data-archive-text-en]')];
@@ -24,10 +25,16 @@
     current=lang;
     for(const panel of panels)panel.hidden=panel.dataset.archiveLang!==lang;
     for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.lang===lang));
-    for(const node of textNodes)node.textContent=node.getAttribute('data-archive-text-'+lang);
-    for(const node of ariaNodes)node.setAttribute('aria-label',node.getAttribute('data-archive-aria-'+lang));
-    document.documentElement.lang=lang;
-    group.setAttribute('aria-label',lang==='es'?'Idioma':'Language');
+    for(const node of textNodes){
+      node.textContent=node.getAttribute('data-archive-text-'+lang);
+      if(constellation)node.lang=lang;
+    }
+    for(const node of ariaNodes){
+      node.setAttribute('aria-label',node.getAttribute('data-archive-aria-'+lang));
+      if(constellation)node.lang=lang;
+    }
+    document.documentElement.lang=constellation?'en':lang;
+    group.setAttribute('aria-label',constellation?'Letter titles':lang==='es'?'Idioma':'Language');
     const title=panels.find(p=>p.dataset.archiveLang===lang)?.querySelector('h2')?.textContent;
     if(title)document.title=title+' — Letters to the Space';
     if(save)remember(lang);
