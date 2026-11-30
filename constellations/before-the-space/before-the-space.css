@@ -15,11 +15,14 @@ body.before-page{min-height:100vh;overflow-x:hidden;background:#04050b;color:#e9
 .before-map:hover .before-trace,.before-map:focus-within .before-trace{opacity:.65}
 .before-node{position:absolute;display:block;left:var(--x);top:var(--y);width:64px;height:64px;transform:translate(-50%,-50%);text-decoration:none;z-index:1;color:inherit;outline-offset:2px;border-radius:50%}
 .before-node .archive-form{display:block;position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;transition:filter .25s}
-.before-node .node-label{position:absolute;top:calc(100% - 5px);left:50%;transform:translateX(-50%);width:max-content;text-align:center;font:10px/1.2 'Inter',system-ui,sans-serif;letter-spacing:.15em;color:#a7b3c9;text-shadow:0 2px 9px #070a12;opacity:.75;pointer-events:none;transition:opacity .25s}
-.before-node:is(:hover,:focus-visible) .node-label{opacity:1}
+.before-node .node-label{position:absolute;top:calc(100% - 2px);left:50%;transform:translate(-50%,5px);width:max-content;max-width:clamp(108px,24vw,175px);text-align:center;font:15px/1.25 'EB Garamond',Georgia,serif;color:#d5d8e4;text-shadow:0 2px 9px #070a12;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .25s,visibility .25s}
+.before-node .node-label small{display:block;margin-top:5px;font:10px/1.2 'Inter',system-ui,sans-serif;letter-spacing:.15em;color:#a7b3c9}
+.before-node:is(:focus-visible,.is-discovered) .node-label{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media(hover:hover){.before-node:hover .node-label{opacity:1;visibility:visible;transform:translate(-50%,0)}}
+.before-node:last-child .node-label{top:auto;bottom:100%}
 .before-node:is(:hover,:focus-visible) .archive-form{filter:brightness(1.35)}
 .before-node:focus-visible{outline:1px solid #aabbd9}
 .before-note{text-align:center;color:#9ba7bd;font-style:italic;max-width:370px;margin:0 auto;font-size:16px;line-height:1.5}
 @media(hover:none),(pointer:coarse){.before-node .archive-form{width:46px;height:46px}}
-@media(max-width:600px){.before-shell{width:94vw;padding:25px 0 55px}.before-heading{margin-top:35px}.before-map{height:460px;margin-top:34px}.before-node{width:52px;height:52px}.before-node .node-label{font-size:10px}}
+@media(max-width:600px){.before-shell{width:94vw;padding:25px 0 55px}.before-heading{margin-top:35px}.before-map{height:460px;margin-top:34px}.before-node{width:52px;height:52px}.before-node .node-label{font-size:13px;max-width:112px}.before-node:nth-of-type(2) .node-label{top:auto;bottom:100%}}
 @media(prefers-reduced-motion:reduce){.before-node *{transition:none!important}}
