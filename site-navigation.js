@@ -15,7 +15,7 @@
       }
       if(!p.endsWith('/')&&!/\.[a-z0-9]+$/i.test(p))p+='/';
       if(p==='/constellations/the-slow-goodbye/')p='/constellations/almost/';
-      if(!['/','/far-away/','/far-far-away/'].includes(p)&&p!=='/a-tale-of-the-author/'&&!/^\/(?:letters|constellations|archive)\/(?:[a-z0-9-]+\/)?$/.test(p))return null;
+      if(!['/','/far-away/','/far-far-away/'].includes(p)&&!['/a-tale-of-the-author/','/a-tale-of-the-author/first-reading/','/a-tale-of-the-author/on-the-man-behind-the-stars/'].includes(p)&&!/^\/(?:letters|constellations|archive)\/(?:[a-z0-9-]+\/)?$/.test(p))return null;
       return p+u.search+u.hash;
     }catch{return null;}
   };

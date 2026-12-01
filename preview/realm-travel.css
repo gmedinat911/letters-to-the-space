@@ -49,3 +49,15 @@ html.realm-in-flight{cursor:default}
     -webkit-touch-callout:default;
   }
 }
+
+/* Celeste: three independent distant lights; no constellation or shared label. */
+#far-away-layer>.celeste-star{--hidden-light:#ece1cb;--hidden-glow:#d9c9ac35;--hidden-opacity:.46;width:44px;height:44px;animation:none}
+#far-away-layer>.celeste-star .light{width:2px;height:2px}
+#far-away-layer>.celeste-correspondence{left:20%;top:14%;right:auto;bottom:auto;transform:translate(-50%,-50%)}
+#far-away-layer>.celeste-reflection{left:73%;top:69%;right:auto;bottom:auto;transform:translate(-50%,-50%)}
+html[data-realm="far-far-away"] #far-away-layer>.celeste-star{--hidden-opacity:.68}
+html[data-realm="far-far-away"] #far-away-layer>.celeste-star .light{width:2.5px;height:2.5px}
+#far-away-layer>.celeste-star .object-label{left:50%;right:auto;top:calc(100% + 2px);transform:translate(-50%,7px);width:max-content;max-width:min(150px,calc(100vw - 80px));font-size:12px;text-align:center;color:#d8ccba}
+#far-away-layer>.celeste-star:is(:hover,:focus-visible,.is-discovered) .object-label{transform:translate(-50%,0)}
+#far-away-layer>.author-star .object-label{left:auto;right:0;text-align:right;transform:translateY(7px)}
+#far-away-layer>.author-star:is(:hover,:focus-visible,.is-discovered) .object-label{transform:translateY(0)}
