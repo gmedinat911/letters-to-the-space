@@ -43,7 +43,7 @@
     const nw=Math.max(1,Math.round(canvas.clientWidth||innerWidth)),nh=Math.max(1,Math.round(canvas.clientHeight||innerHeight));
     const nd=Math.min(devicePixelRatio||1,mobile.matches?1.5:2);
     if(nw===w&&nh===h&&nd===dpr&&paintedRealm===realm())return;
-    paintedRealm=realm();const density=paintedRealm==='far-away'?.46:paintedRealm==='far-far-away'?.18:1;
+    paintedRealm=realm();const density=paintedRealm==='the-great-silence'?.025:paintedRealm==='far-away'?.46:paintedRealm==='far-far-away'?.18:1;
     w=nw;h=nh;dpr=nd;canvas.width=still.width=Math.round(w*dpr);canvas.height=still.height=Math.round(h*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);staticCtx.setTransform(dpr,0,0,dpr,0,0);
     const rand=seedRand();
@@ -51,7 +51,7 @@
     const dust=Array.from({length:Math.min(mobile.matches?100:220,Math.floor(w*h/3300*density))},()=>({x:rand()*w,y:rand()*h,r:1+rand()*2.8,a:.018+rand()*.038}));
     for(const d of dust){staticCtx.fillStyle='rgba(172,150,213,'+d.a+')';staticCtx.beginPath();staticCtx.arc(d.x,d.y,d.r,0,Math.PI*2);staticCtx.fill();}
     twinkling=[];
-    stars.forEach((s,i)=>{if(s.r>.7&&i%(mobile.matches?4:2)===0)twinkling.push(s);else dot(staticCtx,s,s.a*.87);});
+    stars.forEach((s,i)=>{if(paintedRealm!=='the-great-silence'&&s.r>.7&&i%(mobile.matches?4:2)===0)twinkling.push(s);else dot(staticCtx,s,s.a*.87);});
     render(performance.now());
   }
   function stop(){if(raf)cancelAnimationFrame(raf);raf=0;}

@@ -2,8 +2,8 @@
 (() => {
   'use strict';
   const html=document.documentElement;
-  const routes={'main':'/','far-away':'/far-away/','far-far-away':'/far-far-away/'};
-  const realmOrder=['main','far-away','far-far-away'];
+  const routes={'main':'/','far-away':'/far-away/','far-far-away':'/far-far-away/','the-great-silence':'/the-great-silence/'};
+  const realmOrder=['main','far-away','far-far-away','the-great-silence'];
   // The screen halves are intentionally invisible. Both directions wrap around.
   function destination(from,point){
     const i=realmOrder.indexOf(from);
@@ -11,14 +11,14 @@
     return realmOrder[(i+step+realmOrder.length)%realmOrder.length];
   }
   function flightKind(from,to){
-    return realmOrder.indexOf(to)<realmOrder.indexOf(from)?'return':to==='far-far-away'?'deep':'away';
+    return to==='the-great-silence'?'silence':realmOrder.indexOf(to)<realmOrder.indexOf(from)?'return':to==='far-far-away'?'deep':'away';
   }
   const artwork={'main':'/preview/cosmic-hero.webp','far-away':'/preview/art/far-away.webp','far-far-away':'/preview/art/far-far-away.webp'};
   let press=null,busy=false,stopFlight=null,suppressClick=false,dead=false,flightSequence=0;
   const cache=new Map();
   const realm=()=>html.dataset.realm||'main';
   function warm(key){
-    if(cache.has(key))return;
+    if(!artwork[key]||cache.has(key))return; // The Great Silence has no painted background.
     const img=new Image();cache.set(key,img);
     if(key!=='main')img.addEventListener('error',()=>{if(img.src.endsWith('.webp'))img.src='/preview/art/'+key+'.svg';},{once:true});
     img.src=artwork[key];img.decode?.().catch(()=>{});

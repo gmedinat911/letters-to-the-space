@@ -61,3 +61,20 @@ html[data-realm="far-far-away"] #far-away-layer>.celeste-star .light{width:2.5px
 #far-away-layer>.celeste-star:is(:hover,:focus-visible,.is-discovered) .object-label{transform:translate(-50%,0)}
 #far-away-layer>.author-star .object-label{left:auto;right:0;text-align:right;transform:translateY(7px)}
 #far-away-layer>.author-star:is(:hover,:focus-visible,.is-discovered) .object-label{transform:translateY(0)}
+
+/* The Great Silence: a hidden fourth sky, without a painted nebula. */
+html[data-realm="the-great-silence"],html[data-realm="the-great-silence"] body{height:100%;min-height:100%;overflow:hidden;background:#020307;scroll-behavior:auto}
+html[data-realm="the-great-silence"] body .artwork-sky{background-image:none;background-color:#020307;filter:none}
+html[data-realm="the-great-silence"] .cosmic-veil{background:radial-gradient(ellipse at center,transparent 25%,#00000088)}
+html[data-realm="the-great-silence"] #cosmos{opacity:.22}
+html[data-realm="the-great-silence"] #far-away-layer>.celestial:not([data-lifecycle-state="the-great-silence"]),html:not([data-realm="the-great-silence"]) #far-away-layer>.last-choice-star{display:none!important}
+#great-silence-whisper{display:none}
+html[data-realm="the-great-silence"] #great-silence-whisper{display:block;position:fixed;z-index:2;left:50%;top:17%;width:min(86vw,460px);transform:translateX(-50%);text-align:center;pointer-events:none;user-select:none;color:#a9a9bb}
+#great-silence-whisper h1{font:400 10px/1.5 system-ui,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#888b9c;margin:0 0 13px}
+#great-silence-whisper p{font:italic clamp(12px,2vw,15px)/1.75 Georgia,serif;margin:0}
+#great-silence-whisper p+p{margin-top:9px}
+#far-away-layer>.last-choice-star{left:57%;top:61%;right:auto;bottom:auto;width:56px;height:56px;transform:translate(-50%,-50%);animation:none;--hidden-light:#e6e4f3;--hidden-glow:#b7b6db55;--hidden-opacity:.66}
+#far-away-layer>.last-choice-star .light{width:3px;height:3px;box-shadow:0 0 5px 1px #b7b6db55,0 0 15px 3px #7b80a41c}
+#far-away-layer>.last-choice-star .object-label{left:50%;right:auto;top:calc(100% + 2px);width:max-content;max-width:min(170px,calc(100vw - 70px));text-align:center;font-size:13px;color:#d0cfe0;transform:translate(-50%,7px)}
+#far-away-layer>.last-choice-star:is(:hover,:focus-visible,.is-discovered) .object-label{transform:translate(-50%,0)}
+@media(max-height:500px){html[data-realm="the-great-silence"] #great-silence-whisper{top:8%}#far-away-layer>.last-choice-star{top:67%}}
