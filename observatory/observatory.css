@@ -16,3 +16,5 @@
 .sky.mobile[data-realm="far-far-away"] .sky-point{--star-form-scale:.11}
 .sky-point.has-preserved-form{width:24px;height:24px;background:transparent;box-shadow:none;opacity:1}
 .sky-point.has-preserved-form[data-state="scheduled"]{border:1px dashed var(--star-color)}
+
+.sky[data-realm="the-great-silence"]{background:#020307}

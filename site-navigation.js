@@ -10,17 +10,17 @@
       let p=u.pathname.replace(/\/index\.html$/,'/');
       if(p==='/space-view.html'){
         const realm=u.searchParams.get('realm');
-        p=realm==='far-away'||realm==='far-far-away'?'/'+realm+'/':'/';
+        p=['far-away','far-far-away','the-great-silence'].includes(realm)?'/'+realm+'/':'/';
         u.searchParams.delete('realm');
       }
       if(!p.endsWith('/')&&!/\.[a-z0-9]+$/i.test(p))p+='/';
       if(p==='/constellations/the-slow-goodbye/')p='/constellations/almost/';
-      if(!['/','/far-away/','/far-far-away/'].includes(p)&&!['/a-tale-of-the-author/','/a-tale-of-the-author/first-reading/','/a-tale-of-the-author/on-the-man-behind-the-stars/'].includes(p)&&!/^\/(?:letters|constellations|archive)\/(?:[a-z0-9-]+\/)?$/.test(p))return null;
+      if(!['/','/far-away/','/far-far-away/','/the-great-silence/'].includes(p)&&!['/a-tale-of-the-author/','/a-tale-of-the-author/first-reading/','/a-tale-of-the-author/on-the-man-behind-the-stars/'].includes(p)&&!/^\/(?:letters|constellations|archive)\/(?:[a-z0-9-]+\/)?$/.test(p))return null;
       return p+u.search+u.hash;
     }catch{return null;}
   };
   const pathOf=route=>route.split(/[?#]/)[0];
-  const realmPaths=['/','/far-away/','/far-far-away/'];
+  const realmPaths=['/','/far-away/','/far-far-away/','/the-great-silence/'];
   const isRealm=route=>realmPaths.includes(pathOf(route));
   const realmKey=route=>pathOf(route)==='/'?'main':pathOf(route).slice(1,-1);
   const framePath=route=>{

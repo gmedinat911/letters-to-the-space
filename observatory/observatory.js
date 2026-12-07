@@ -72,7 +72,7 @@
       const group=(s==='far-away'||s==='far-far-away')?'distant':s;
       counts[group]++;c.card.hidden=filter!=='all'&&filter!==group;
     }
-    if(cards.has('a-tale-of-the-author'))cards.get('a-tale-of-the-author').card.hidden=filter!=='all'&&filter!=='distant';
+    for(const key of ['a-tale-of-the-author','the-last-choice'])if(cards.has(key))cards.get(key).card.hidden=filter!=='all'&&filter!=='distant';
     $('active-count').textContent=counts.active;$('scheduled-count').textContent=counts.scheduled;$('distant-count').textContent=counts.distant;
     const changed=model.keys.filter(k=>serialize(draft[k])!==serialize(baseline[k])).length;
     $('dirty-status').textContent=changed?changed+' star'+(changed===1?'':'s')+' with unpublished changes.':'No unpublished changes.';
@@ -121,6 +121,8 @@
     }
     const permanent=create('section','star-card');permanent.dataset.state='permanent';
     const heading=create('div','star-head'),dot=create('span','star-symbol'),desc=create('div');dot.setAttribute('aria-hidden','true');desc.append(create('h3','','A Tale of the Author'),create('div','state','Permanent Easter egg · independent of the timers'));heading.append(dot,desc);permanent.append(heading);$('star-list').append(permanent);cards.set('a-tale-of-the-author',{card:permanent,controls:[]});
+    const silence=create('section','star-card');silence.dataset.state='permanent';
+    const silenceHead=create('div','star-head'),silenceDot=create('span','star-symbol'),silenceDesc=create('div');silenceDot.setAttribute('aria-hidden','true');silenceDesc.append(create('h3','','The Last Choice'),create('div','state','The Great Silence · permanent, independent of the timers'));silenceHead.append(silenceDot,silenceDesc);silence.append(silenceHead);$('star-list').append(silence);cards.set('the-last-choice',{card:silence,controls:[]});
     refresh();
   }
   function lighthouse(){
@@ -134,17 +136,18 @@
     if(!draft)return;
     const sky=$('sky'),realm=$('preview-realm').value;sky.replaceChildren();sky.dataset.realm=realm;sky.classList.toggle('mobile',layout==='mobile');
     $('desktop-view').setAttribute('aria-pressed',String(layout==='desktop'));$('mobile-view').setAttribute('aria-pressed',String(layout==='mobile'));
-    for(const key of [...model.keys,'a-tale-of-the-author']){
-      const permanent=key==='a-tale-of-the-author',row=draft[key],s=permanent?'permanent':model.state(row);
+    for(const key of [...model.keys,'a-tale-of-the-author','the-last-choice']){
+      const silent=key==='the-last-choice',permanent=silent||key==='a-tale-of-the-author',row=draft[key],s=permanent?'permanent':model.state(row);
       if(s==='active')continue;
-      const assigned=permanent?'far-far-away':row.destination;
+      const assigned=silent?'the-great-silence':permanent?'far-far-away':row.destination;
+      if(silent&&realm!=='the-great-silence')continue;
       if(realm!=='main'&&assigned!==realm)continue;
-      const position=permanent?(realm==='main'?[91,25]:[88,25]):key==='afterlight'?
+      const position=silent?[57,61]:permanent?(realm==='main'?[91,25]:[88,25]):key==='afterlight'?
         (realm==='main'?(layout==='mobile'?[54,19]:[24,18]):(layout==='mobile'?[50,43]:[43,47])):
         key==='75-minutes'?(realm==='main'?[5,86]:[16,74]):row.position;
       const dot=create('button','sky-point'+(key==='afterlight'?' lighthouse':''));
       dot.type='button';dot.dataset.state=s;dot.style.setProperty('--x',position[0]+'%');dot.style.setProperty('--y',position[1]+'%');dot.style.setProperty('--star-color',row?.light||'#d7dcef');
-      const name=(permanent?'A Tale of the Author':model.titles[key])+' — '+labels[s];
+      const name=silent?'The Last Choice — The Great Silence':(permanent?'A Tale of the Author':model.titles[key])+' — '+labels[s];
       dot.title=name;dot.setAttribute('aria-label',name);
       if(key==='afterlight')dot.append(lighthouse());
       else if(realm!=='main'&&window.LTTSStarForms?.has(key))window.LTTSStarForms.mount(dot,key);
