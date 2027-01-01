@@ -114,5 +114,14 @@
   "afterlight": {
     "farAwayAfter": "2026-11-20T00:00:00-05:00",
     "destination": "far-away"
+  },
+  "december-31st": {
+    "farAwayAfter": null,
+    "destination": "far-away",
+    "position": [
+      58,
+      66
+    ],
+    "light": "#f6f8ff"
   }
 }
