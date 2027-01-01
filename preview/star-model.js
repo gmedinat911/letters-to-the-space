@@ -117,6 +117,15 @@
   "afterlight": {
     "farAwayAfter": "2026-11-20T00:00:00-05:00",
     "destination": "far-away"
+  },
+  "december-31st": {
+    "farAwayAfter": null,
+    "destination": "far-away",
+    "position": [
+      58,
+      66
+    ],
+    "light": "#f6f8ff"
   }
 };
   const keys = Object.keys(defaults);
@@ -126,7 +135,8 @@
     'someone-who-remembers':'Someone Who Remembers','stilllight':'Stilllight',
     'ordinary':'Ordinary','too-much':'Too Much','going-rogue':'Going Rogue',
     'for-the-people-who-stayed':'For the People Who Stayed','born-again':'Born Again',
-    'vanishing':'Vanishing','75-minutes':'75 Minutes','afterlight':'Afterlight'
+    'vanishing':'Vanishing','75-minutes':'75 Minutes','afterlight':'Afterlight',
+    'december-31st':'December 31st'
   };
   const copy = value => JSON.parse(JSON.stringify(value));
   const validDate = value => value === null || (typeof value === 'string' &&

@@ -10,9 +10,10 @@ Static HTML/CSS source for **letterstothespace.com**.
 - `letters/*/index.html` — individual letter pages (unchanged)
 - `sitemap.xml` and `robots.txt` — machine-readable discovery
 
-## Published standalone letters (20)
+## Published standalone letters (21)
 - [Always Here](letters/always-here/index.html)
 - [Born Again](letters/born-again/index.html)
+- [December 31st](letters/december-31st/index.html)
 - [For All the People I Couldn't Keep](letters/for-all-the-people-i-couldnt-keep/index.html)
 - [For the People Who Stayed](letters/for-the-people-who-stayed/index.html)
 - [Going Rogue](letters/going-rogue/index.html)
