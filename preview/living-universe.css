@@ -155,3 +155,11 @@ body.has-painted-cosmos .artwork-sky{background-image:url('/preview/cosmic-hero.
 .cosmic-void:after{display:none}
 .cosmic-void:is(:hover,:focus-visible,.is-discovered) .light{opacity:1;filter:brightness(1.35)}
 @media(max-width:700px){.vanishing-region{height:52vh;min-height:320px}.cosmic-void{top:25%;transform:scale(.78)}}
+
+/* December 31st — a quiet white dwarf, the enduring light of a chapter that has ended. */
+.december-region{height:58vh;min-height:380px}
+.december-region:before{background:none}
+.white-dwarf{left:calc(60% - 75px);top:27%;width:150px;height:150px}
+.white-dwarf .light{width:8px;height:8px;background:#f6f8ff;box-shadow:0 0 12px 5px #dce9ff99,0 0 39px 15px #9cb7df40,0 0 70px 27px #9cb7df20}
+.white-dwarf:is(:hover,:focus-visible,.is-discovered) .light{filter:brightness(1.4)}
+@media(max-width:700px){.december-region{height:52vh;min-height:320px}.white-dwarf{left:calc(53% - 75px);top:25%;transform:scale(.8)}}
